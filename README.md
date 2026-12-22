@@ -1,239 +1,57 @@
 # AI Voice Assistant
 
-A locally running AI voice assistant built using Python, Flask, JavaScript, Faster-Whisper, Qwen and Piper.
-
-The assistant records voice input through a web interface, converts speech into text, generates a response using a local language model and converts the response back into speech.
+This is a voice assistant I built using Python, Flask and JavaScript. It takes user's questions as voice input from the browser and replies back in voice.
 
 ## Features
 
-- Voice recording through a browser
-- Speech-to-text conversion using Faster-Whisper
-- AI-generated responses using Qwen 2.5
-- Text-to-speech conversion using Piper
-- Conversation history for contextual responses
-- Simple web interface with recording controls
-- Processing status updates
-- Execution time tracking for each AI component
-- Local AI processing using Ollama
+- I have used the browser microphone to record the user's voice.
+- I have used Faster Whisper model to convert the user's speech into text format
+- I have used Qwen model to generate answers through the Ollama software.
+- I have used Piper model to convert the assistant's answers back into speech.
+- I have designed a simple web page using HTML and CSS that allows the user to interact with the AI Voice Assistant.
 
 ## Technologies Used
 
 | Technology | Purpose |
 | --- | --- |
-| Python | Backend logic and AI integration |
-| Flask | Communication between frontend and backend |
-| HTML | Web page structure |
-| CSS | Web page styling |
-| JavaScript | Audio recording and API communication |
-| Faster-Whisper | Speech-to-text conversion |
-| Qwen 2.5 (3B) | AI response generation |
-| Ollama | Running the language model locally |
-| Piper | Text-to-speech conversion |
-
-## System Architecture
-
-```text
-User speaks
-    |
-    v
-Browser (JavaScript)
-    |
-    v
-Flask Backend
-    |
-    v
-Faster-Whisper (Speech to Text)
-    |
-    v
-Qwen 2.5 via Ollama (AI Response)
-    |
-    v
-Piper (Text to Speech)
-    |
-    v
-Browser Audio Playback
-```
+| Python | Backend  |
+| Flask | Used to connect the Web page to the Backend |
+| HTML and CSS | Used to structure and style the webpage |
+| JavaScript | Acts as a middleman between the browser and Flask Backend |
+| Faster Whisper | Used to convert speech into text |
+| Qwen | Used to generate answers |
+| Ollama | Software tool used to run Qwen model locally |
+| Piper | Used to convert text into speech |
 
 ## How It Works
 
-1. The user clicks the Start Recording button.
-2. JavaScript accesses the microphone using the browser's MediaRecorder API.
-3. The user clicks Stop Recording.
-4. The recorded audio is sent to the Flask backend.
-5. Faster-Whisper converts the audio into text.
-6. The text is sent to Qwen through the Ollama API.
-7. Qwen generates a response using the current message and conversation history.
-8. Piper converts the generated response into WAV audio.
-9. The browser plays the audio response.
+Through the web interface, the user clicks Start Recording and speaks or asks questions through the microphone. When the user clicks Stop Recording, the audio which is recorded is sent to Flask.
 
-## Project Structure
+In the backend, The Faster Whisper model converts that audio into text. This text is sent to Qwen model through Ollama to generate an answer. Finally after the answer is generated, Piper model is used to convert the answer into speech and that audio is played in the browser.
 
-```text
-AI_Voice_Assistant/
-|
-|-- app.py
-|-- requirements.txt
-|-- README.md
-|-- .gitignore
-|
-|-- static/
-|   |-- script.js
-|   |-- style.css
-|
-|-- templates/
-|   |-- index.html
-|
-|-- en_US-lessac-medium.onnx
-|-- en_US-lessac-medium.onnx.json
-```
-
-The Piper voice model files need to be downloaded separately.
-
-## Backend API Endpoints
-
-| Endpoint | Method | Purpose |
-| --- | --- | --- |
-| `/` | GET | Loads the web interface |
-| `/transcribe` | POST | Converts recorded audio into text |
-| `/ask` | POST | Generates an AI response |
-| `/speak` | POST | Converts the response into speech |
 
 ## AI Models
 
-### Faster-Whisper
+I have used the Faster Whisper base.en model for English speech recognition.
 
-- Model: base.en
-- Device: CPU
-- Compute type: int8
-- CPU threads: 4
-- Used for English speech recognition
+I have used Qwen 2.5 3B model to generate answers for the user's queries through Ollama Software.
 
-### Qwen 2.5
-
-- Model: qwen2.5:3b
-- Runs locally through Ollama
-- Generates conversational responses
-- Uses previous conversation messages as context
-
-### Piper
-
-- Voice model: en_US-lessac-medium
-- Converts text into WAV audio
-- Runs locally on the CPU
-
-## Conversation History
-
-The assistant stores previous user messages and AI responses in memory.
-
-The recent conversation history is included in the prompt sent to Qwen, allowing the assistant to respond with context.
-
-History is stored temporarily while the backend is running and is cleared when the application restarts.
+I have used the Piper TTS model to convert text into speech.
 
 ## Installation and Setup
 
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/shivanisanchan/ai-voice-assistant.git
-cd ai-voice-assistant
-```
-
-### 2. Create a virtual environment
-
-```bash
-python -m venv .venv
-```
-
-Activate it on Windows:
-
-```powershell
-.venv\Scripts\activate
-```
-
-### 3. Install Python dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 4. Install Ollama
-
-Install Ollama from https://ollama.com/
-
-Download the language model:
-
-```bash
-ollama pull qwen2.5:3b
-```
-
-Make sure Ollama is running before starting the application.
-
-### 5. Download the Piper voice model
-
-Download the Lessac medium English voice model and its configuration file.
-
-Place both files in the project root directory:
-
-- `en_US-lessac-medium.onnx`
-- `en_US-lessac-medium.onnx.json`
-
-### 6. Run the application
-
-```bash
-python app.py
-```
-
-Open the following address in your browser:
-
-http://localhost:5000
-
-Allow microphone access when prompted.
-
-## Performance
-
-The following are approximate processing times measured during local testing.
-
-| Component | Processing Time |
-| --- | --- |
-| Faster-Whisper | 1.25 seconds |
-| Qwen 2.5 | 5.97 seconds |
-| Piper | 0.92 seconds |
-
-Total model processing time: approximately 8.14 seconds.
-
-Actual processing time may vary depending on the hardware, input audio length and generated response.
-
-## Hardware and Software
-
-- Operating System: Windows 11
-- RAM: 16 GB
-- Processing: CPU
-- Development Environment: VS Code
-- Backend: Python and Flask
-- Frontend: HTML, CSS and JavaScript
+1. Clone the repository and open the project folder.
+2. Create a Python virtual environment and activate it.
+3. Install the required packages using the command `pip install -r requirements.txt`.
+4. Install Ollama and download the model using `ollama pull qwen2.5:3b`.
+5. Download the Piper voice model and its configuration files and then place them in the required project folder.
+6. Run the project using the command `python app.py`.
+7. Open `http://localhost:5000` and allow the browser's microphone access.
 
 ## Challenges and Learning
 
-Some of the challenges faced during development were:
-
-- Connecting the browser interface to the Python backend
-- Handling recorded audio files
-- Running multiple AI models on a CPU
-- Managing response generation time
-- Maintaining conversation context
-- Converting generated speech into playable audio
-
-This project helped me understand how different AI models can be connected through APIs to build a complete voice-based application.
+Initially, I found it difficult working with AI models and building familiarity. and managing the requests between frontend and backend was quite challenging. I also faced issues with the time taken to generate answers. But through this project, I learned how to connect different AI models and how API can be used for communication between Frontend and Backend.
 
 ## Future Improvements
 
-- Reduce response generation time
-- Add automatic silence detection
-- Improve conversation history management
-- Support multiple languages
-- Add continuous voice interaction
-- Improve the user interface
-
-## Author
-
-Shivani S Anchan
+I would like to reduce the processing and the overall response time, add automatic recording, handle interruptions and support multilingual communication. I would also like to improve the web page design to make it even more interactive and polished.
