@@ -1,0 +1,12 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+.vscode/
+*.onnx
+*.onnx.json
+*.bin
+*.wav
+*.webm
+*.mp3
