@@ -55,3 +55,7 @@ Initially, I found it difficult working with AI models and building familiarity.
 ## Future Improvements
 
 I would like to reduce the processing and the overall response time, add automatic recording, handle interruptions and support multilingual communication. I would also like to improve the web page design to make it even more interactive and polished.
+
+## Author
+
+Shivani S Anchan
