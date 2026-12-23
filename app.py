@@ -15,7 +15,7 @@ app = Flask(__name__)
 print("Loading models...")
 
 model = WhisperModel("base.en", device="cpu", compute_type="int8", cpu_threads=4)
-voice = PiperVoice.load("en_US-lessac-medium.onnx")
+voice = PiperVoice.load("voices/en_US-lessac-medium.onnx")
 
 print("Voice assistant ready!")
 
