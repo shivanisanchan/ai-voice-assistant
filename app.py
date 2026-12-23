@@ -19,7 +19,7 @@ voice = PiperVoice.load("voices/en_US-lessac-medium.onnx")
 
 print("Voice assistant ready!")
 
-histories = {}                                               # NEW
+histories = {}                                               
 
 
 @app.route("/")
@@ -70,7 +70,7 @@ def ask():
 
     data = request.get_json()
     message = data.get("message", "")
-    history = histories.setdefault(data.get("session_id", "default"), [])   # NEW
+    history = histories.setdefault(data.get("session_id", "default"), [])   
 
     prompt = (
         "You are a friendly voice assistant. "
@@ -78,7 +78,7 @@ def ask():
         "Keep replies short unless more details are needed. "
         "Be helpful, honest and supportive. "
         "Explain things clearly when teaching.\n\n"
-        + "".join(history[-10:]) +                           # NEW
+        + "".join(history[-10:]) +                           
         "User: " + message + "\n"
         "Assistant:"
     )
@@ -92,7 +92,7 @@ def ask():
                 "model": "qwen2.5:3b",
                 "prompt": prompt,
                 "stream": False,
-                "options": {"num_predict": 180, "stop": ["\nUser:"]}   # CHANGED
+                "options": {"num_predict": 180, "stop": ["\nUser:"]}   
             },
             timeout=120
         )
@@ -100,12 +100,12 @@ def ask():
         response.raise_for_status()
 
         result = response.json()
-        reply = result["response"].strip()                   # NEW
-        history.append(f"User: {message}\nAssistant: {reply}\n")   # NEW
+        reply = result["response"].strip()                   
+        history.append(f"User: {message}\nAssistant: {reply}\n")   
 
         print("Qwen time:", round(time.time() - start, 2))
 
-        return jsonify({"reply": reply})                     # CHANGED
+        return jsonify({"reply": reply})                     
 
     except requests.RequestException as error:
         print("Qwen error:", error)

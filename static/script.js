@@ -43,6 +43,10 @@ startBtn.onclick = async function() {
 
                 transcriptText.textContent = result.transcript;
 
+                if (result.transcript === "") {
+                    throw new Error("No speech");
+                }
+
                 statusText.textContent = "Thinking...";
 
                 const aiResponse = await fetch("/ask", {
@@ -85,6 +89,13 @@ startBtn.onclick = async function() {
 
         recorder.start();
 
+        let currentRecorder = recorder;
+        setTimeout(function() {
+            if (currentRecorder.state === "recording") {
+                currentRecorder.stop();
+            }
+        }, 5000);
+
         statusText.textContent = "Listening...";
         startBtn.disabled = true;
         stopBtn.disabled = false;
@@ -103,4 +114,8 @@ stopBtn.onclick = function() {
         statusText.textContent = "Processing...";
     }
 
+};
+
+audioPlayback.onended = function() {
+    startBtn.click();
 };
